@@ -1,0 +1,16 @@
+# 個人公開技能正本 repo（ai-skills）自動檢查。
+name: 自動檢查
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 檢查技能庫
+        run: python3 tools/ci/check_skills.py .
