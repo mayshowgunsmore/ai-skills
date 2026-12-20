@@ -9,7 +9,7 @@
 
 ## 共享技能雙向同步
 
-`skills/session-wrap-up/` 與 `skills/ui-color-styles/` 與 `cmudstudy/cmud-study-skills` 透過 `tools/sync_shared_skills.py` 與 `tools/shared-skills.json` 進行 3-way hash 雙向同步（每日排程自動開 Sync PR，偵測到雙邊衝突時中止並提醒人工合併）。
+`skills/session-wrap-up/` 與 `skills/ui-color-styles/` 與 `cmudstudy/cmud-study-skills` 透過 `tools/sync_shared_skills.py` 與 `tools/shared-skills.json` 每日自動雙向同步：對方有較新版本就直接推上 `main`；兩邊都改過時，以最後修改時間較新的那版為準（被蓋掉的版本留在 git 歷史，commit 訊息有寫怎麼找回）。
 
 ## 本地檢查
 
